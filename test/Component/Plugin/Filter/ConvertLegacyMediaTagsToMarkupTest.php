@@ -1,7 +1,8 @@
 <?php
 
-use Drupal\convert_media_tags_to_markup\Plugin\Filter\ConvertLegacyMediaTagsToMarkup;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\convert_media_tags_to_markup\Plugin\Filter\ConvertLegacyMediaTagsToMarkup;
 
 /**
  * Test ConvertLegacyMediaTagsToMarkup.
