@@ -6,8 +6,9 @@ use PHPUnit\Framework\TestCase;
 /**
  * Test ConvertLegacyMediaTagsToMarkup.
  *
- * @group myproject
+ * @group convert_media_tags_to_markup
  */
+#[Group('convert_media_tags_to_markup')]
 class ConvertLegacyMediaTagsToMarkupTest extends TestCase {
 
   /**
@@ -15,8 +16,6 @@ class ConvertLegacyMediaTagsToMarkupTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(ConvertLegacyMediaTagsToMarkup::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->addMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
