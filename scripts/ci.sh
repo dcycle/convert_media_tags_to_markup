@@ -6,6 +6,6 @@ set -e
 
 ./scripts/test.sh
 ./scripts/deploy.sh 11
-docker-compose down -v
-./scripts/deploy.sh 10
-docker-compose down -v
+docker compose down -v
+./scripts/deploy.sh 12
+docker compose down -v

@@ -5,8 +5,8 @@
 #
 set -e
 
-if [ "$1" != "11" ] && [ "$1" != "10" ]; then
-  >&2 echo "Please specify 11 or 10"
+if [ "$1" != "11" ] && [ "$1" != "12" ]; then
+  >&2 echo "Please specify 11 or 12"
   exit 1;
 fi
 
@@ -19,7 +19,7 @@ echo 'the environment will be completely rebuilt based on this image.'
 if [ "$1" == "11" ]; then
   docker pull dcycle/drupal:11
 else
-  docker pull dcycle/drupal:10-fpm-alpine
+  docker pull dcycle/drupal:12
 fi
 
 echo ''
@@ -35,13 +35,13 @@ echo '-----'
 echo 'About to start persistent (-d) containers based on the images defined'
 echo 'in ./Dockerfile and ./docker-compose.yml. We are also telling'
 echo 'docker-compose to rebuild the images if they are out of date.'
-docker-compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
 
 echo ''
 echo '-----'
 echo 'Running the deploy script on the running containers. This installs'
 echo 'Drupal if it is not yet installed.'
-docker-compose exec -T drupal /bin/bash -c '/docker-resources/scripts/deploy-on-container.sh'
+docker compose exec -T drupal /bin/bash -c '/docker-resources/scripts/deploy-on-container.sh'
 
 echo ''
 echo '-----'

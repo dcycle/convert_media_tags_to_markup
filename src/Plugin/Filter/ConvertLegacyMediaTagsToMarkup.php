@@ -31,11 +31,13 @@ class ConvertLegacyMediaTagsToMarkup extends FilterBase {
    */
   public function process($text, $langcode) {
     try {
-      return new FilterProcessResult(App::instance()->filterText($text));
+      $processed_text = App::instance()->filterText($text);
+
+      return (new FilterProcessResult())->setProcessedText($processed_text);
     }
     catch (\Exception $t) {
       $this->watchdogThrowable($t);
-      return new FilterProcessResult($text);
+      return (new FilterProcessResult())->setProcessedText($text);
     }
   }
 
