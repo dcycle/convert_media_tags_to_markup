@@ -59,15 +59,11 @@ class App {
     try {
       $match = str_replace("[[", "", $match);
       $match = str_replace("]]", "", $match);
-      if (!isset($match[0]) || !is_string($match[0])) {
+      if (!isset($match[0])) {
         throw new \Exception('Unable to find matching tag');
       }
 
       $tag = $match[0];
-
-      if (!is_string($tag)) {
-        throw new \Exception('Unable to find matching tag');
-      }
 
       $tag_info = $this->drupalJsonDecode($tag);
       if (!isset($tag_info['fid'])) {
