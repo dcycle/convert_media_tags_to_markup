@@ -6,7 +6,8 @@ use Drupal\convert_media_tags_to_markup\traits\CommonUtilities;
 use Drupal\convert_media_tags_to_markup\traits\Singleton;
 
 /**
- * Represents the Closest Zip Code API.
+ * Converts Drupal media WYSIWYG tokens embedded in text into HTML image markup
+ * using the referenced file's URL and attributes.
  */
 class App {
 
