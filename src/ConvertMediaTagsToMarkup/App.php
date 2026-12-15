@@ -6,8 +6,7 @@ use Drupal\convert_media_tags_to_markup\traits\CommonUtilities;
 use Drupal\convert_media_tags_to_markup\traits\Singleton;
 
 /**
- * Converts Drupal media WYSIWYG tokens embedded in text into HTML image markup
- * using the referenced file's URL and attributes.
+ * Converts Drupal media WYSIWYG tokens embedded in text into HTML image markup.
  */
 class App {
 
