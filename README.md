@@ -1,7 +1,7 @@
 Convert Media Tags to Markup for Drupal
 =====
 
-[![CircleCI](https://circleci.com/gh/dcycle/convert_media_tags_to_markup.svg?style=svg)](https://circleci.com/gh/dcycle/convert_media_tags_to_markup)
+[![GitHub Actions](https://github.com/dcycle/convert_media_tags_to_markup/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 A Drupal module which fixes legacy code such as:
 
@@ -20,7 +20,7 @@ If you want to evaluate this module before using it:
 
 * Install Docker on your machine.
 * Download this repo and navigate to its root in the command line.
-* Type `./scripts/deploy.sh 10`
+* Type `./scripts/deploy.sh 11`
 * After a few minutes, the script should give you a login link to a local development environment. Go there.
 * In /node/add/article, create an article with an image, this will be your file entity.
 * Go to /admin/content/files and hover over "1 place"; you will see something like "/admin/content/files/usage/1". In this example 1 is your file id, or fid. Keep note of the fid.
@@ -62,7 +62,7 @@ The code is available on [GitHub](https://github.com/dcycle/convert_media_tags_t
 
 Automated testing is on [CircleCI](https://circleci.com/gh/dcycle/convert_media_tags_to_markup).
 
-Install Docker and run `./scripts/deploy.sh 10` (for Drupal 10) or `./scripts/deploy.sh 11` (for Drupal 11).
+Install Docker and run `./scripts/deploy.sh 11` (for Drupal 11) or `./scripts/deploy.sh 12` (for Drupal 12).
 
 When you are done developing run `docker-compose down -v`.
 

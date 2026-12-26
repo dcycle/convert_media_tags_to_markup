@@ -1,13 +1,15 @@
 <?php
 
-use Drupal\convert_media_tags_to_markup\Plugin\Filter\ConvertLegacyMediaTagsToMarkup;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\convert_media_tags_to_markup\Plugin\Filter\ConvertLegacyMediaTagsToMarkup;
 
 /**
  * Test ConvertLegacyMediaTagsToMarkup.
  *
- * @group myproject
+ * @group convert_media_tags_to_markup
  */
+#[Group('convert_media_tags_to_markup')]
 class ConvertLegacyMediaTagsToMarkupTest extends TestCase {
 
   /**
@@ -15,8 +17,6 @@ class ConvertLegacyMediaTagsToMarkupTest extends TestCase {
    */
   public function testSmoke() {
     $object = $this->getMockBuilder(ConvertLegacyMediaTagsToMarkup::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->addMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 

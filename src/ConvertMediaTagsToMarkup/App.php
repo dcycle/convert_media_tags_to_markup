@@ -6,7 +6,7 @@ use Drupal\convert_media_tags_to_markup\traits\CommonUtilities;
 use Drupal\convert_media_tags_to_markup\traits\Singleton;
 
 /**
- * Represents the Closest Zip Code API.
+ * Converts Drupal media WYSIWYG tokens embedded in text into HTML image markup.
  */
 class App {
 
@@ -59,11 +59,11 @@ class App {
     try {
       $match = str_replace("[[", "", $match);
       $match = str_replace("]]", "", $match);
-      $tag = $match[0];
-
-      if (!is_string($tag)) {
+      if (!isset($match[0])) {
         throw new \Exception('Unable to find matching tag');
       }
+
+      $tag = $match[0];
 
       $tag_info = $this->drupalJsonDecode($tag);
       if (!isset($tag_info['fid'])) {
@@ -72,6 +72,7 @@ class App {
 
       $file = $this->fileLoad($tag_info['fid']);
       $uri = $file->getFileUri();
+      // @phpstan-ignore-next-line
       $filepath = \Drupal::service('file_url_generator')->transformRelative(\Drupal::service('file_url_generator')->generateAbsoluteString($uri));
       $alt = empty($tag_info['attributes']['alt']) ? '' : $tag_info['attributes']['alt'];
       $title = $alt;
