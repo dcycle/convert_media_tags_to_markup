@@ -58,12 +58,13 @@ trait CommonUtilities {
    *   objects.
    */
   protected function getAllEntities(string $type, string $bundle) : array {
-    $values = [
-      'type' => $bundle,
-    ];
-    $nodes = \Drupal::entityTypeManager()
-      ->getListBuilder($type)
-      ->getStorage()
+    $entity_type_manager = \Drupal::entityTypeManager();
+    // The bundle field differs per entity type: "type" for nodes, "vid" for
+    // taxonomy terms, "bundle" for media, and none at all for users.
+    $bundle_key = $entity_type_manager->getDefinition($type)->getKey('bundle');
+    $values = $bundle_key ? [$bundle_key => $bundle] : [];
+    $nodes = $entity_type_manager
+      ->getStorage($type)
       ->loadByProperties($values);
     $return = [];
     foreach ($nodes as $node) {

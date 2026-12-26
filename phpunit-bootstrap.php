@@ -30,3 +30,9 @@ namespace Drupal\file\Entity {
 namespace Drupal\Component\Utility {
   class Html {}
 }
+
+namespace Drupal\Core\Logger {
+  class RfcLogLevel {
+    const ERROR = 3;
+  }
+}

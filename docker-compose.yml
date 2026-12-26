@@ -7,6 +7,7 @@ services:
     volumes:
       - ".:/var/www/html/modules/custom/convert_media_tags_to_markup"
       - "./docker-resources:/docker-resources"
+      - "files:/var/www/html/sites/default/files"
     working_dir: /var/www/html
 
   webserver:
@@ -15,6 +16,11 @@ services:
       dockerfile: Dummy_Dockerfile_required
     ports:
       - "80"
+    volumes:
+      # Uploaded files are written by the drupal container and must be
+      # visible to nginx, which otherwise only has a build-time copy of the
+      # codebase.
+      - "files:/var/www/html/sites/default/files"
     links:
       # This seems to be required as per
       # https://stackoverflow.com/a/48722140/1207752, even though in most
@@ -32,10 +38,13 @@ services:
       MYSQL_ROOT_PASSWORD: drupal
       MYSQL_ALLOW_EMPTY_PASSWORD: 'no'
 
+volumes:
+  files:
+
 # Specifying the network name makes it predictable on all environments,
 # for example when we run browser tests.
 # See https://github.com/docker/compose/issues/3736.
 networks:
   default:
-    external:
-      name: convert_media_tags_to_markup_default
+    name: convert_media_tags_to_markup_default
+    external: true

@@ -2,4 +2,3 @@ name: Convert Media Tags to Markup
 type: module
 description: 'Converts media tags to markup.'
 core_version_requirement: ^11 || ^12
-php: '8.x'

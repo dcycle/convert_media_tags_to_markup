@@ -60,7 +60,7 @@ Development
 
 The code is available on [GitHub](https://github.com/dcycle/convert_media_tags_to_markup) and [Drupal.org](https://www.drupal.org/project/convert_media_tags_to_markup).
 
-Automated testing is on [CircleCI](https://circleci.com/gh/dcycle/convert_media_tags_to_markup).
+Automated testing is on [GitHub Actions](https://github.com/dcycle/convert_media_tags_to_markup/actions/workflows/config.yml).
 
 Install Docker and run `./scripts/deploy.sh 11` (for Drupal 11) or `./scripts/deploy.sh 12` (for Drupal 12).
 
