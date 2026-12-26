@@ -2,6 +2,7 @@
 
 namespace Drupal\convert_media_tags_to_markup\ConvertMediaTagsToMarkup;
 
+use Drupal\Component\Utility\Html;
 use Drupal\convert_media_tags_to_markup\traits\CommonUtilities;
 use Drupal\convert_media_tags_to_markup\traits\Singleton;
 
@@ -70,19 +71,24 @@ class App {
         throw new \Exception('No file Id');
       }
 
-      $file = $this->fileLoad($tag_info['fid']);
+      $fid = (int) $tag_info['fid'];
+      $file = $this->fileLoad($fid);
       $uri = $file->getFileUri();
       // @phpstan-ignore-next-line
       $filepath = \Drupal::service('file_url_generator')->transformRelative(\Drupal::service('file_url_generator')->generateAbsoluteString($uri));
-      $alt = empty($tag_info['attributes']['alt']) ? '' : $tag_info['attributes']['alt'];
+      // Every value below comes from user-supplied legacy content, so it must
+      // be escaped (or cast to int) before going into HTML attributes.
+      $attributes = isset($tag_info['attributes']) && is_array($tag_info['attributes']) ? $tag_info['attributes'] : [];
+      $alt = $this->attributeValue($attributes, 'alt');
       $title = $alt;
-      $height = empty($tag_info['attributes']['height']) ? '' : 'height="' . $tag_info['attributes']['height'] . '"';
-      $width = empty($tag_info['attributes']['width']) ? '' : 'width="' . $tag_info['attributes']['width'] . '"';
-      $class = empty($tag_info['attributes']['class']) ? '' : $tag_info['attributes']['class'];
-      $style = empty($tag_info['attributes']['style']) ? '' : $tag_info['attributes']['style'];
+      $height = empty($attributes['height']) ? '' : 'height="' . (int) $attributes['height'] . '"';
+      $width = empty($attributes['width']) ? '' : 'width="' . (int) $attributes['width'] . '"';
+      $class = $this->attributeValue($attributes, 'class');
+      $style = $this->attributeValue($attributes, 'style');
+      $filepath = Html::escape($filepath);
       $output = '
       <div class="media media-element-container media-default">
-        <div id="file-' . $tag_info['fid'] . '" class="file file-image">
+        <div id="file-' . $fid . '" class="file file-image">
           <div class="content">
             <img style="' . $style . '" alt="' . $alt . '" title="' . $title . '" class="' . $class . '" src="' . $filepath . '" ' . $height . ' ' . $width . '>
           </div>
@@ -94,6 +100,24 @@ class App {
       $this->watchdogThrowable($t);
       return '';
     }
+  }
+
+  /**
+   * Get an HTML-escaped string attribute from a media tag's attributes.
+   *
+   * @param array $attributes
+   *   The attributes array of a decoded media tag.
+   * @param string $name
+   *   The attribute name, for example "alt".
+   *
+   * @return string
+   *   The escaped value, or an empty string if it is missing or not a scalar.
+   */
+  protected function attributeValue(array $attributes, string $name) : string {
+    if (empty($attributes[$name]) || !is_scalar($attributes[$name])) {
+      return '';
+    }
+    return Html::escape((string) $attributes[$name]);
   }
 
 }
